@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { PlusCircle, Upload, Download, Play, XCircle, ChevronDown, ChevronUp, UserPlus, Trash2, Clock, BarChart, LineChart, RefreshCw, Users, GitMerge, DollarSign, Building, Briefcase, Trello, Lightbulb, Wrench, CheckCircle, Save, TrendingUp } from 'lucide-react';
+import BaselineFilesSection from './components/admin/BaselineFilesSection';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || (window.location.hostname === 'localhost' ? 'http://localhost:3001' : 'https://production-scheduler-backend-aepw.onrender.com');
 
@@ -2108,6 +2109,9 @@ const handleClearAllProjects = () => {
                         </div>
                     </CollapsibleSection>
                     <div className="bg-white p-5 rounded-lg shadow"><div className="flex justify-between items-center border-b pb-2"><h2 className="text-xl font-bold">Logs</h2><button onClick={() => setIsLogsVisible(!isLogsVisible)} className="text-sm text-blue-600 font-semibold hover:text-blue-800 flex items-center">{isLogsVisible ? 'Hide Logs' : 'Show Logs'}{isLogsVisible ? <ChevronUp className="w-4 h-4 ml-1" /> : <ChevronDown className="w-4 h-4 ml-1" />}</button></div>{isLogsVisible && (<div className="mt-4 h-64 flex-grow overflow-y-auto bg-slate-900 text-slate-200 rounded-md p-3 font-mono text-xs">{logs.length > 0 ? logs.map((log, i) => (<p key={i} className={log.startsWith('Warning') || log.startsWith('Error') || log.startsWith('Parsing Warning') || log.includes('could not be scheduled') || log.startsWith('  -') ? 'text-yellow-400' : 'text-green-400'}><span className="text-slate-500 mr-2">{`[${i+1}]`}</span> {log}</p>)) : <p className="text-slate-400">No logs to display yet.</p>}</div>)}</div>
+                </div>
+                <div className="lg:col-span-3">
+                    <BaselineFilesSection />
                 </div>
             </main>
         </div>
